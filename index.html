@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI a pedagógiában – Interaktív eszköztár</title>
+  <meta name="description" content="AI eszköztár pedagógusoknak: óravázlat- és rubrika-készítő, prompt könyvtár, GDPR checklist, sablonok.">
+  <style>
+    :root{
+      --bg:#ffffff;--fg:#1e2430;--muted:#5a6473;--card:#f5f7fb;--brand:#2f6feb;
+      --ok:#0f9d58;--warn:#f4b400;--danger:#db4437;--line:#e6e9ef;
+      --code:#0b1020;--accent:#7c3aed;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1020;--fg:#f2f5ff;--muted:#c2c8d6;--card:#121933;--brand:#7aa2ff;
+      --line:#2a3354;--code:#e6eaff;--accent:#a78bfa;
+    }
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1100px;margin:auto;padding:1.2rem}
+    header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+    .topbar{display:flex;gap:.8rem;align-items:center;justify-content:space-between}
+    nav{display:flex;flex-wrap:wrap;gap:.5rem}
+    nav a{padding:.45rem .7rem;border-radius:.5rem;border:1px solid var(--line);background:var(--card)}
+    .title{display:flex;gap:.8rem;align-items:center}
+    .badge{font-size:.8rem;padding:.2rem .45rem;border-radius:.4rem;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+    .cta{display:inline-flex;gap:.5rem;align-items:center;padding:.55rem .85rem;border-radius:.6rem;background:var(--brand);color:#fff;border:none;cursor:pointer}
+    .ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+    .grid{display:grid;gap:1rem}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem}
+    .muted{color:var(--muted)}
+    .k{font-weight:600}
+    details{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.6rem}
+    details[open]{outline:2px solid var(--line)}
+    summary{cursor:pointer}
+    input,select,textarea{width:100%;padding:.6rem;border-radius:.6rem;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+    label{font-size:.92rem;color:var(--muted)}
+    .row{display:grid;gap:.7rem}
+    @media(min-width:750px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:repeat(3,1fr)}}
+    .btn{display:inline-flex;gap:.5rem;align-items:center;padding:.55rem .8rem;border-radius:.6rem;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+    .btn.copy{background:var(--bg)}
+    .btn.primary{background:var(--brand);color:#fff;border:none}
+    .btn.ok{background:var(--ok);color:#fff;border:none}
+    .btn.warn{background:var(--warn);color:#111;border:none}
+    .btn.danger{background:var(--danger);color:#fff;border:none}
+    .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+    .chip{padding:.2rem .5rem;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:.85rem}
+    pre{background:var(--bg);border:1px solid var(--line);border-radius:.6rem;padding:.8rem;overflow:auto}
+    code{color:var(--code)}
+    .small{font-size:.85rem}
+    .search{display:flex;gap:.6rem;align-items:center}
+    .sr-only{position:absolute;left:-9999px}
+    footer{margin-top:2rem;padding:1.2rem 0;border-top:1px solid var(--line)}
+    .notice{border-left:4px solid var(--accent);padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem}
+    @media print{
+      header, .noprint {display:none}
+      body{background:#fff;color:#000}
+      a{color:#000;text-decoration:none}
+      .card, details{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar" role="navigation" aria-label="Fő navigáció">
+    <div class="title">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4.6v8.8L12 21l-8-4.6V7.6L12 3z" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+      <div>
+        <div class="k">AI a pedagógiában – Interaktív eszköztár</div>
+        <div class="small muted">Óravázlatok, rubrikák, promptok, irányelvek • M365 környezethez optimalizálva</div>
+      </div>
+      <span class="badge">v1.0</span>
+    </div>
+    <div class="search noprint">
+      <input id="q" type="search" placeholder="Keresés az oldalon… (pl. rubrika, GDPR)" aria-label="Keresés" />
+      <button id="themeBtn" class="btn" aria-pressed="false" title="Sötét mód váltása">🌙/☀️</button>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:.6rem;padding-bottom:.8rem">
+    <nav class="noprint" aria-label="Ugrás szekciókra">
+      #kezdoKezdőlap</a>
+      #gyorstalpakGyorstalpak</a>
+      #eszkozokInteraktív eszközök</a>
+      #promptkonyvtarPrompt könyvtár</a>
+      #sablonokSablonok</a>
+      #adatvedelemAdatvédelem</a>
+      <a href="#bevezetési terv</a>
+      #gyikGYIK</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- KEZDŐ -->
+  <section id="kezdo" class="grid">
+    <div class="card">
+      <h1>Üdvözöllek! 👋</h1>
+      <p>Ez a weblap gyakorlati, interaktív eszköztárat ad <span class="k">tanítóknak, tanároknak és felsőoktatási oktatóknak</span> az AI pedagógiai, biztonságos és hatékony használatához.</p>
+      <div class="chips">
+        <span class="chip">UDL</span><span class="chip">Bloom</span><span class="chip">SAMR</span><span class="chip">AI‑reziliens értékelés</span><span class="chip">GDPR</span>
+      </div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Alapelvek</h3>
+        <ul>
+          <li><b>Pedagógia‑első:</b> az eszköz a célt szolgálja (UDL, Bloom, TPACK).</li>
+          <li><b>Átláthatóság:</b> jelöld az AI‑használatot, taníts forráskritikát.</li>
+          <li><b>Adatvédelem:</b> tanulói adat csak jóváhagyott rendszerekben (GDPR).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Mit találsz itt?</h3>
+        <ul>
+          <li>🎯 Óravázlat‑ és rubrika‑készítő, prompt generátor</li>
+          <li>📎 Sablonok: AI‑nyilatkozat, szülői tájékoztató, irányelv‑váz</li>
+          <li>🛡️ Adatvédelmi checklist, bevezetési (30–60–90) terv</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notice">
+      Tipp: A „Prompt könyvtár”-ban minden kártyán <b>Másolás</b> gomb van. A generátoroknál <b>Letöltés</b> gombbal .txt-ként viheted el az eredményt.
+    </div>
+  </section>
+
+  <!-- GYORSTALPAK -->
+  <section id="gyorstalpak" class="grid" style="margin-top:1.2rem">
+    <h2>Gyorstalpak</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Óravázlat 10 perc alatt</h3>
+        <ol class="small">
+          <li>Téma + évfolyam megadása</li>
+          <li>Bloom szint kiválasztása</li>
+          <li>Differenciálás szintek beállítása</li>
+          <li>„Generálás” → Másolás/Letöltés</li>
+        </ol>
+        #orarazloUgrás az óravázlat‑varázslóhoz</a>
+      </div>
+      <div class="card">
+        <h3>AI‑átláthatóság</h3>
+        <p class="small">Kérj rövid AI‑nyilatkozatot minden beadott munkához.</p>
+        <a class="btn" href="#ainyilatrátor</a>
+      </div>
+      <div class="card">
+        <h3>Adatvédelem</h3>
+        <p class="small">Gyors GDPR ellenőrző lista iskolai AI használathoz.</p>
+        <a class="btn" href="#list</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERAKTÍV ESZKÖZÖK -->
+  <section id="eszkozok" style="margin-top:1.6rem">
+    <h2>Interaktív eszközök</h2>
+
+    <!-- 1. Prompt generátor -->
+    <details open class="card" id="promptgen">
+      <summary><b>🎛️ Prompt generátor</b> – szerepkör + cél + változók</summary>
+      <div class="row row-3" style="margin-top:.8rem">
+        <div>
+          <label for="role">Szerepkör</label>
+          <select id="role">
+            <option value="tanar" selected>Tanár / Tanító</option>
+            <option value="foisk">Felsőoktatás</option>
+            <option value="vezeto">Iskolavezető</option>
+            <option value="kvt">Könyvtáros / Médiatáros</option>
+          </select>
+        </div>
+        <div>
+          <label for="goal">Cél</label>
+          <select id="goal">
+            <option value="oraraz">Óravázlat</option>
+            <option value="rubrika">Rubrika visszajelzéssel</option>
+            <option value="szuloi">Szülői tájékoztató</option>
+            <option value="annotalt">Annotált bibliográfia</option>
+            <option value="policy">AI irányelv váz</option>
+          </select>
+        </div>
+        <div>
+          <label for="topic">Téma / Kulcsszavak</label>
+          <input id="topic" placeholder="pl. Környezetvédelem, 7. évf., 45 perc" />
+        </div>
+      </div>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div>
+          <label for="extra">Extra szempontok (UDL, Bloom, SNI…)</label>
+          <input id="extra" placeholder="pl. Differenciálás három szinten, kilépőkártya" />
+        </div>
+        <div>
+          <label for="tone">Hangnem / Stílus</label>
+          <select id="tone">
+            <option>Barátságos és bátorító</option>
+            <option>Akadémiai és tömör</option>
+            <option>Gyakorlatorientált</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:.8rem">
+        <button class="btn primary" id="genPrompt">Generálás</button>
+        <button class="btn copy" data-copy="promptOut">Másolás</button>
+        <button class="btn" data-download="promptOut" data-filename="prompt.txt">Letöltés</button>
+      </div>
+      <div style="margin-top:.8rem">
+        <label for="promptOut">Eredmény</label>
+        <textarea id="promptOut" rows="8" readonly></textarea>
+      </div>
+    </details>
+
+    <!-- 2. Óravázlat varázsló -->
+    <details class="card" id="orarazlo">
+      <summary><b>📚 Óravázlat‑varázsló</b> – 45/90 perc, Bloom, differenciálás</summary>
+      <div class="row row-3" style="margin-top:.8rem">
+        <div><label>Téma</label><input id="oTema" placeholder="pl. Víz körforgása" /></div>
+        <div><label>Évfolyam</label><input id="oEvf" placeholder="pl. 6. osztály" /></div>
+        <div><label>Időtartam</label>
+          <select id="oIdo"><option>45 perc</option><option>90 perc</option></select>
+        </div>
+      </div>
+      <div class="row row-3" style="margin-top:.8rem">
+        <div><label>Bloom fókusz</label>
+          <select id="oBloom">
+            <option>Emlékezés → Alkotás (teljes ív)</option>
+            <option>Alkalmazás</option><option>Elemzés</option><option>Értékelés</option><option>Alkotás</option>
+          </select>
+        </div>
+        <div><label>Differenciálás</label>
+          <select id="oDiff"><option>3 szint (alap/közép/haladó)</option><option>2 szint</option><option>Nincs</option></select>
+        </div>
+        <div><label>Kimenetek</label>
+          <select id="oKimenet"><option>Óravázlat (tanári)</option><option>Diavázlat (diákoknak)</option><option>Mindkettő</option></select>
+        </div>
+      </div>
+      <div style="margin-top:.8rem">
+        <button class="btn primary" id="genOravazlat">Generálás</button>
+        <button class="btn copy" data-copy="oOut">Másolás</button>
+        <button class="btn" data-download="oOut" data-filename="oravazlat.txt">Letöltés</button>
+      </div>
+      <div style="margin-top:.8rem">
+        <label for="oOut">Óravázlat</label>
+        <textarea id="oOut" rows="14" readonly></textarea>
+      </div>
+    </details>
+
+    <!-- 3. Rubrika készítő -->
+    <details class="card" id="rubrika">
+      <summary><b>🧭 Rubrika‑készítő</b> – kritériumok és szintek</summary>
+      <div class="row row-3" style="margin-top:.8rem">
+        <div><label>Feladat / Termék</label><input id="rTask" placeholder="pl. Projektposzter: helyi közlekedés" /></div>
+        <div><label>Szintek száma</label><select id="rLevels"><option>4</option><option>3</option><option>5</option></select></div>
+        <div><label>Formátum</label><select id="rFmt"><option>Markdown táblázat</option><option>Egyszerű lista</option></select></div>
+      </div>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div><label>Kritériumok (soronként egy)</label>
+          <textarea id="rCrit" rows="5" placeholder="Tartalmi pontosság&#10;Érvelés&#10;Forráskezelés&#10;Vizuális megjelenítés"></textarea>
+        </div>
+        <div><label>Szintleírás minta (opcionális)</label>
+          <textarea id="rDesc" rows="5" placeholder="Kiemelkedő: ...&#10;Megfelelő: ...&#10;Fejlődő: ...&#10;Kezdő: ..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:.8rem">
+        <button class="btn primary" id="genRubrika">Generálás</button>
+        <button class="btn copy" data-copy="rOut">Másolás</button>
+        <button class="btn" data-download="rOut" data-filename="rubrika.md">Letöltés</button>
+      </div>
+      <div style="margin-top:.8rem">
+        <label for="rOut">Rubrika</label>
+        <textarea id="rOut" rows="12" readonly></textarea>
+      </div>
+    </details>
+
+    <!-- 4. AI-nyilatkozat -->
+    <details class="card" id="ainyilatkozat">
+      <summary><b>📝 AI‑nyilatkozat generátor</b> – diákoknak</summary>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div><label>Eszköz(ök)</label><input id="aiTool" placeholder="pl. M365 Copilot; helyesírás" /></div>
+        <div><label>Használat célja</label><input id="aiUse" placeholder="pl. ötletelés, vázlat, forráslista formázása" /></div>
+      </div>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div><label>Ellenőrzés módja</label><input id="aiCheck" placeholder="pl. 2 forrással ellenőriztem, saját szavaimmal átírtam" /></div>
+        <div><label>Feladat neve</label><input id="aiTask" placeholder="pl. Fenntartható mobilitás projekt" /></div>
+      </div>
+      <div style="margin-top:.8rem">
+        <button class="btn primary" id="genAINyil">Generálás</button>
+        <button class="btn copy" data-copy="aiOut">Másolás</button>
+        <button class="btn" data-download="aiOut" data-filename="ai-nyilatkozat.txt">Letöltés</button>
+      </div>
+      <div style="margin-top:.8rem">
+        <label for="aiOut">Nyilatkozat</label>
+        <textarea id="aiOut" rows="8" readonly></textarea>
+      </div>
+    </details>
+
+    <!-- 5. Szülői tájékoztató -->
+    <details class="card" id="szuloi">
+      <summary><b>👪 Szülői tájékoztató generátor</b></summary>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div><label>Intézmény</label><input id="suliNev" placeholder="pl. XY Általános Iskola" /></div>
+        <div><label>Kapcsolattartó</label><input id="kapcs" placeholder="pl. AI-felelős: Név, email" /></div>
+      </div>
+      <div class="row row-2" style="margin-top:.8rem">
+        <div><label>Fő célok</label><input id="celok" placeholder="pl. differenciálás, formáló értékelés, időmegtakarítás" /></div>
+        <div><label>Mit nem teszünk</label><input id="nem" placeholder="pl. vizsgák megoldása, érzékeny adatok megosztása" /></div>
+      </div>
+      <div style="margin-top:.8rem">
+        <button class="btn primary" id="genSzuloi">Generálás</button>
+        <button class="btn copy" data-copy="szOut">Másolás</button>
+        <button class="btn" data-download="szOut" data-filename="szuloi-tajekoztato.txt">Letöltés</button>
+      </div>
+      <div style="margin-top:.8rem">
+        <label for="szOut">Szülői tájékoztató</label>
+        <textarea id="szOut" rows="10" readonly></textarea>
+      </div>
+    </details>
+
+  </section>
+
+  <!-- PROMPT KÖNYVTÁR -->
+  <section id="promptkonyvtar" style="margin-top:1.6rem">
+    <h2>📚 Prompt könyvtár</h2>
+    <div class="row row-3">
+      <div>
+        <label for="pf">Szerepkör</label>
+        <select id="pf">
+          <option value="all">Összes</option>
+          <option value="tanar" selected>Tanár</option>
+          <option value="foisk">Felsőoktatás</option>
+          <option value="vezeto">Iskolavezető</option>
+          <option value="kvt">Könyvtáros</option>
+        </select>
+      </div>
+      <div>
+        <label for="pc">Kategória</label>
+        <select id="pc">
+          <option value="osszes">Összes</option>
+          <option value="orarend">Óravázlat</option>
+          <option value="differ">Differenciálás</option>
+          <option value="ertekeles">Értékelés</option>
+          <option value="kommunikacio">Kommunikáció</option>
+          <option value="kutatas">Kutatás</option>
+        </select>
+      </div>
+      <div>
+        <label for="ps">Szabad szavas keresés</label>
+        <input id="ps" placeholder="pl. diszlexia, annotált, kilépőkártya" />
+      </div>
+    </div>
+    <div id="promptList" class="grid grid-2" style="margin-top:1rem"></div>
+  </section>
+
+  <!-- SABLONOK -->
+  <section id="sablonok" style="margin-top:1.6rem">
+    <h2>📎 Sablonok</h2>
+    <div class="grid grid-2">
+      <details class="card"><summary><b>AI‑használati nyilatkozat (diák)</b></summary>
+        <pre><code>E munkám során az alábbi AI-eszközt(öket) használtam: [eszköz neve].
+Cél: [ötletelés / vázlat / nyelvi javítás / források keresése / formázás].
+Ellenőrzés: A tartalmakat saját szavaimmal átdolgoztam és legalább két forrással ellenőriztem.
+Felelősség: A munka végső tartalmáért én vállalok felelősséget.
+Dátum, aláírás</code></pre>
+        <button class="btn copy" data-copy-prev>Másolás</button>
+      </details>
+
+      <details class="card"><summary><b>Rubrika váz</b></summary>
+        <pre><code>Kritériumok: Tartalmi pontosság | Érvelés | Forráskezelés | Nyelv és stílus
+Szintek: Kezdő (1) – Fejlődő (2) – Megfelelő (3) – Kiemelkedő (4)
+Leírások: [rövid, megfigyelhető viselkedésleírások szintenként]</code></pre>
+        <button class="btn copy" data-copy-prev>Másolás</button>
+      </details>
+
+      <details class="card"><summary><b>Intézményi AI‑irányelv (váz)</b></summary>
+<pre><code>1. Cél és hatókör
+2. Engedélyezett eszközök és környezetek
+3. Szerepek és felelősségek (vezetés, tanár, diák, szülő, DPO, IT)
+4. Átláthatóság és AI-használati jelölés
+5. Adatvédelem (GDPR), kiskorúak védelme
+6. Integritás, értékelési elvek
+7. Képzés és támogatás
+8. Incidenskezelés, felülvizsgálat üteme</code></pre>
+        <button class="btn copy" data-copy-prev>Másolás</button>
+      </details>
+
+      <details class="card"><summary><b>Szülői tájékoztató (váz)</b></summary>
+<pre><code>Mi az AI és mire használjuk az iskolában?
+Mit NEM teszünk (vizsgák megoldása, érzékeny adatok megosztása)?
+Hogyan védjük a gyermekek adatait (GDPR, hozzáférés, naplózás)?
+Mit kérünk a szülőktől? (etikus használat támogatása)
+Kapcsolat: [felelős neve, elérhetőség]</code></pre>
+        <button class="btn copy" data-copy-prev>Másolás</button>
+      </details>
+    </div>
+  </section>
+
+  <!-- ADATVÉDELEM -->
+  <section id="adatvedelem" style="margin-top:1.6rem">
+    <h2>🛡️ Adatvédelem & GDPR checklist</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Alapelv</h3>
+        <ul class="small">
+          <li>Tanulói azonosítható adat megosztása AI‑val csak jóváhagyott környezetben és jogalappal.</li>
+          <li>„Legkisebb szükséges jogosultság”, naplózás, verziókövetés.</li>
+          <li>Átlátható diák‑AI használat (nyilatkozat, folyamatbemutatás).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Checklist</h3>
+        <ul id="gdprList" class="small">
+          <li><label><input type="checkbox"> Irányelv és tájékoztató publikálva</label></li>
+          <li><label><input type="checkbox"> DPIA elkészült kockázatos folyamatokra</label></li>
+          <li><label><input type="checkbox"> Hozzáféréskezelés (csoportalapú, naplózott)</label></li>
+          <li><label><input type="checkbox"> Képzés (tanár/diák) évente frissítve</label></li>
+          <li><label><input type="checkbox"> Incidenskezelési eljárás kidolgozva</label></li>
+        </ul>
+        <button class="btn" id="exportGDPR">Checklist export (.txt)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEVEZETÉSI TERV -->
+  <section id="bevezetes" style="margin-top:1.6rem">
+    <h2>🚀 Bevezetési terv (30–60–90 nap)</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>30 nap – Felkészítés</h3>
+        <ul class="small">
+          <li>Irányelv + diák/oktató tájékoztató</li>
+          <li>Pilot műhely: óratervezés, visszajelzés</li>
+          <li>Adatvagyon térkép (OneDrive/SharePoint/Teams)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>60 nap – Pilot</h3>
+        <ul class="small">
+          <li>3–5 tantárgyban kipróbálás (alsó/felső/közép)</li>
+          <li>Mérés: időmegtakarítás, aktivitás, rubrika‑pontok</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>90 nap – Kiterjesztés</h3>
+        <ul class="small">
+          <li>Iskolai prompt‑ és mintatár Teamsben</li>
+          <li>PD sorozat (AI‑didaktika, értékelés)</li>
+          <li>Éves felülvizsgálat, DPIA frissítés</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GYIK -->
+  <section id="gyik" style="margin-top:1.6rem">
+    <h2>❓ GYIK</h2>
+    <details class="card"><summary><b>Az AI helyettesítheti a tanárt?</b></summary>
+      <p>Nem. Az AI gyorsít és támogat, de a pedagógiai döntés és felelősség emberi.</p>
+    </details>
+    <details class="card"><summary><b>Használhatnak a diákok AI‑t házi feladathoz?</b></summary>
+      <p>Igen, ha a tanár keretet ad (mire, hogyan, AI‑nyilatkozat), és ellenőrizhető a folyamat.</p>
+    </details>
+    <details class="card"><summary><b>Mi a teendő pontatlan AI‑válaszoknál?</b></summary>
+      <p>Kötelező a forrásellenőrzés és a forráskritika tanítása. A generált hivatkozások pontosságát ellenőrizzük.</p>
+    </details>
+  </section>
+
+  <footer>
+    <div class="grid grid-2">
+      <div>
+        <b>Telepítés GitHub Pages‑re</b>
+        <ol class="small">
+          <li>Új repo vagy meglévő frissítése: töltsd fel az <code>index.html</code> fájlt a gyökérbe.</li>
+          <li>Repo beállítások → Pages → Branch: <code>main</code>, Folder: <code>/ (root)</code>.</li>
+          <li>Nyisd meg a megadott URL‑t. Kész! 🎉</li>
+        </ol>
+      </div>
+      <div>
+        <b>Javaslatok</b>
+        <ul class="small">
+          <li>Helyi prompt‑tár bővítése tantestületi példákkal</li>
+          <li>Portfólió‑alapú értékelés és AI‑átláthatóság bevezetése</li>
+          <li>Tematikus PD műhelyek (differenciálás, rubrika‑fejlesztés)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Készült a pedagógusok támogatására. Minden összetevő helyben fut, külső követés nélkül.</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const $$=s=>Array.from(document.querySelectorAll(s));
+  const setTheme=t=>{document.documentElement.setAttribute('data-theme',t);localStorage.setItem('theme',t);$('#themeBtn').setAttribute('aria-pressed',t==='dark');};
+  const initTheme=()=>{const t=localStorage.getItem('theme')|| (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');setTheme(t);}
+  initTheme();
+  $('#themeBtn').addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  // Search filter: hides cards not matching query text
+  $('#q').addEventListener('input', e=>{
+    const q=e.target.value.toLowerCase();
+    $$('section, details, .card, pre, textarea').forEach(el=>{
+      const t=(el.innerText||'').toLowerCase();
+      if(q && t){ el.style.display = t.includes(q)? '' : (el.closest('section#kezdo')? '' : 'none'); }
+      if(!q){ el.style.display=''; }
+    });
+  });
+
+  // Copy buttons
+  function copyTextById(id){
+    const el=document.getElementById(id);
+    if(!el) return;
+    navigator.clipboard.writeText(el.value || el.innerText || '').then(()=>toast('🧷 Másolva a vágólapra')).catch(()=>alert('Nem sikerült másolni'));
+  }
+  function copyPrev(btn){
+    const pre = btn.closest('details,.card')?.querySelector('pre');
+    if(!pre) return;
+    const txt = pre.innerText.trim();
+    navigator.clipboard.writeText(txt).then(()=>toast('🧷 Másolva')).catch(()=>alert('Másolás hiba'));
+  }
+  $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyTextById(b.getAttribute('data-copy'))));
+  $$('[data-copy-prev]').forEach(b=>b.addEventListener('click',()=>copyPrev(b)));
+
+  // Download helpers
+  function download(id, filename){
+    const el=document.getElementById(id);
+    const data=(el?.value||'').trim();
+    if(!data) return toast('Nincs mit letölteni');
+    const blob=new Blob([data],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download=filename||'export.txt';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},100);
+  }
+  $$('[data-download]').forEach(b=>b.addEventListener('click',()=>download(b.getAttribute('data-download'), b.getAttribute('data-filename'))));
+
+  // Tiny toast
+  let toastTimer=null;
+  function toast(msg){
+    let t=document.getElementById('toast');
+    if(!t){ t=document.createElement('div');t.id='toast';t.style.position='fixed';t.style.bottom='20px';t.style.left='50%';t.style.transform='translateX(-50%)';t.style.background='var(--brand)';t.style.color='#fff';t.style.padding='8px 12px';t.style.borderRadius='6px';t.style.zIndex='9999';document.body.appendChild(t); }
+    t.textContent=msg;t.style.opacity='1';
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.style.opacity='0',1500);
+  }
+
+  // Prompt generator presets
+  const templates={
+    tanar:{
+      oraraz:(topic,extra,tone)=>`Készíts 45 perces óravázlatot a következő témában: ${topic}.
+Blokkstruktúra: Ráhangolódás (5’), Felfedezés (15’), Gyakorlás (15’), Összegzés (5’), Kilépőkártya (5’).
+Tedd be: ${extra||'UDL-differenciálás 3 szinten, Bloom: emlékezéstől az alkotásig'}.
+Hangnem: ${tone}. Adj eszközjavaslatokat (M365/Teams/OneNote/Forms) és rövid értékelési rubrikát.`,
+      rubrika:(topic,extra,tone)=>`Alkoss 4 szintű értékelő rubrikát a következő feladathoz: ${topic}.
+Kritériumok: Tartalmi pontosság, Érvelés, Forráskezelés, Kommunikáció.
+Adj példamondatokat szintenként. ${extra?('Szempontok: '+extra):''}
+Hangnem: ${tone}.`,
+      szuloi:(topic,extra,tone)=>`Írj rövid, barátságos szülői tájékoztatót az AI iskolai használatáról.
+Kiemelések: célok (${topic}), mit NEM teszünk, adatvédelem (GDPR), hogyan segíthetnek otthon.
+${extra?('Speciális szempontok: '+extra):''} Hangnem: ${tone}.`
+    },
+    foisk:{
+      annotalt:(topic,extra,tone)=>`Készíts annotált bibliográfiát a következő témában: ${topic}.
+10 lektorált tétel (lehetőleg friss). Minden tételnél: 3–4 mondatos összefoglaló, módszertan, kulcseredmények, relevancia.
+Figyelmeztess a hivatkozások ellenőrzésére (DOI). Hangnem: ${tone}. ${extra||''}`
+    },
+    vezeto:{
+      policy:(topic,extra,tone)=>`Készíts intézményi AI-használati irányelv vázlatot.
+Fejezetek: cél, engedélyezett eszközök, szerepek/felelősségek, átláthatóság, GDPR, értékelés, képzés, incidenskezelés, felülvizsgálat.
+Intézményi prioritások: ${topic}. Hangnem: ${tone}. ${extra||''}`
+    },
+    kvt:{
+      annotalt:(topic,extra,tone)=>`Állíts össze középiskolai szintű, nyílt hozzáférésű forráslistát ${topic} témában.
+Adj forráskritikai megjegyzéseket és kulcsszavakat. Hangnem: ${tone}. ${extra||''}`
+    }
+  };
+
+  $('#genPrompt').addEventListener('click', ()=>{
+    const role=$('#role').value, goal=$('#goal').value, topic=$('#topic').value||'[téma/évfolyam]', extra=$('#extra').value, tone=$('#tone').value;
+    let out='';
+    if(templates[role] && templates[role][goal]) out=templates[role]goal;
+    else out=`Készíts tartalmat a következő célra: ${goal}, témában: ${topic}. Szempontok: ${extra}. Hangnem: ${tone}.`;
+    $('#promptOut').value=out;
+  });
+
+  // Lesson plan generator
+  $('#genOravazlat').addEventListener('click', ()=>{
+    const t=$('#oTema').value||'[téma]', e=$('#oEvf').value||'[évfolyam]', ido=$('#oIdo').value, bloom=$('#oBloom').value, diff=$('#oDiff').value, km=$('#oKimenet').value;
+    const base=`Célcsoport: ${e} • Időtartam: ${ido}\nTéma: ${t}\nBloom fókusz: ${bloom}\nDifferenciálás: ${diff}\n\nÓRAVÁZLAT\n1) Ráhangolódás (5’): előzetes tudás aktiválása, gyors kérdések, vizuális inger.\n2) Felfedezés (${ido==='90 perc'?'25’':'15’'}): rövid forrás + kiscsoportos feldolgozás, irányított kérdések.\n3) Gyakorlás (${ido==='90 perc'?'40’':'15’'}): feladatlap 3 szinten; páros/egyéni rotáció.\n4) Összegzés (5’): közös fogalomtérkép; félreértések tisztázása.\n5) Kilépőkártya (5’): 3 kérdés különböző Bloom-szinten.\n\nEszközök: Teams (feladatok), OneNote (jegyzet), Forms (kilépőkártya), PowerPoint (diavázlat).\nÉrtékelés: rövid rubrika (Tartalom, Érvelés, Kommunikáció, Együttműködés 1–4).\nAI‑átláthatóság: diákok rövid nyilatkozata, mihez és hogyan vették igénybe az AI-t.\n`;
+    const dia=`\nDIAVÁZLAT (javaslat)\n1. Cím és célok\n2. Előzetes tudás kérdések\n3. Kulcsfogalmak\n4. Példa/feladat\n5. Megoldási lépések\n6. Differenciált kihívások\n7. Összegzés + kilépőkártya\n`;
+    $('#oOut').value = km==='Mindkettő' ? base+dia : (km==='Diavázlat (diákoknak)'? dia : base);
+  });
+
+  // Rubric generator
+  $('#genRubrika').addEventListener('click', ()=>{
+    const task=$('#rTask').value||'[feladat]', lv=parseInt($('#rLevels').value,10)||4, fmt=$('#rFmt').value, crits=($('#rCrit').value||'Tartalmi pontosság\nÉrvelés\nForráskezelés\nKommunikáció').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    const levelNames=(lv===4?['Kezdő (1)','Fejlődő (2)','Megfelelő (3)','Kiemelkedő (4)']:Array.from({length:lv},(_,i)=>`Szint ${i+1}`));
+    let out=`Rubrika – ${task}\n`;
+    if(fmt.includes('Markdown')){
+      out+='| Kritérium | '+levelNames.join(' | ')+' |\n|---|'+levelNames.map(()=> '---').join('|')+'|\n';
+      crits.forEach(c=>{ out+=`| ${c} | ${levelNames.map(n=>`Leírás ${n}`).join(' | ')} |\n`; });
+    } else {
+      crits.forEach(c=>{
+        out+=`\n• ${c}\n`+levelNames.map(n=>`  - ${n}: leírás`).join('\n')+'\n';
+      });
+    }
+    $('#rOut').value=out;
+  });
+
+  // AI statement
+  $('#genAINyil').addEventListener('click', ()=>{
+    const tool=$('#aiTool').value||'[eszköz]', use=$('#aiUse').value||'[cél]', check=$('#aiCheck').value||'[ellenőrzés]', task=$('#aiTask').value||'[feladat]';
+    const txt=`AI-használati nyilatkozat – ${task}
+Eszköz(ök): ${tool}
+Cél: ${use}
+Ellenőrzés: ${check}
+Felelősség: A végső tartalomért én felelek. Dátum, aláírás.`;
+    $('#aiOut').value=txt;
+  });
+
+  // Parent letter
+  $('#genSzuloi').addEventListener('click', ()=>{
+    const suli=$('#suliNev').value||'[intézmény]', cap=$('#kapcs').value||'[felelős és elérhetőség]', cel=$('#celok').value||'differenciálás, formáló értékelés, időmegtakarítás', nem=$('#nem').value||'vizsgák megoldása, érzékeny adatok megosztása';
+    const txt=`Tisztelt Szülők!
+${suli} az AI-eszközöket a tanulás támogatására alkalmazza. Célok: ${cel}.
+Mit nem teszünk: ${nem}. Adatvédelem: GDPR-nak megfelelő, naplózott, intézményi rendszerekben.
+Otthoni támogatás: beszélgessenek a gyerekekkel az etikus használatról és a forráskritikáról.
+Kérdés esetén: ${cap}`;
+    $('#szOut').value=txt;
+  });
+
+  // GDPR export
+  $('#exportGDPR').addEventListener('click', ()=>{
+    const items=$$('#gdprList input'); const lines=[];
+    items.forEach(i=>lines.push(`[${i.checked?'x':' '}] ${i.parentElement.innerText.trim()}`));
+    const blob=new Blob([lines.join('\n')],{type:'text/plain'}); const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='gdpr-checklist.txt'; document.body.appendChild(a); a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},100);
+  });
+
+  // Prompt library content
+  const prompts=[
+    {id:1,role:'tanar',cat:'orarend',text:`Készíts 12 hetes tanmenetet [tantárgy, évfolyam] számára. Heti célok, kulcsfogalmak, tevékenységek, házi, formatív értékelés, UDL-ötletek.`},
+    {id:2,role:'tanar',cat:'differ',text:`Magyarázd el [fogalom] jelentését három nehézségi szinten (alap/közép/haladó), példákkal és gyakori félreértésekkel.`},
+    {id:3,role:'tanar',cat:'ertekeles',text:`Alkalmazd ezt a rubrikát [beillesztve] az anonimizált szövegre. Adj 2 erősséget, 2 fejlesztési javaslatot és 1 következő lépést, max. 120 szóban.`},
+    {id:4,role:'tanar',cat:'kommunikacio',text:`Írj rövid heti hírlevelet [osztály/kurzus] számára: tanult témák, közelgő határidők, kiemelt diákmunka, otthoni tippek.`},
+    {id:5,role:'foisk',cat:'kutatas',text:`Készíts annotált bibliográfiát [téma] legfrissebb lektorált cikkeiből (max. 10). Foglald: módszertan, kulcseredmények, relevancia (ellenőrizd a DOI-t).`},
+    {id:6,role:'foisk',cat:'ertekeles',text:`Javasolj AI-reziliens értékelési formákat a [kurzus] számára: portfólió, esetalapú feladatok, szóbeli védés; rubrika vázlattal.`},
+    {id:7,role:'vezeto',cat:'kommunikacio',text:`Készíts vezetői riportot [hónap] tanári terheléséről (helyettesítések, túlórák). Adj 3 kiegyensúlyozási javaslatot.`},
+    {id:8,role:'vezeto',cat:'orarend',text:`Alkoss 30–60–90 napos AI-bevezetési tervet intézményünknek, mérőszámokkal és kockázatkezeléssel.`},
+    {id:9,role:'kvt',cat:'kutatas',text:`Állíts össze forráskritikai mini-modult 45 percre, gyakorló feladatokkal és megoldókulccsal (középiskolai szint).`},
+    {id:10,role:'tanar',cat:'ertekeles',text:`Készíts Forms-kvízt [téma] témában: 12 vegyes kérdés (MCQ, rövid válasz, párosító), kulccsal és Bloom-szintekkel.`}
+  ];
+
+  function renderPrompts(){
+    const role=$('#pf').value, cat=$('#pc').value, s=($('#ps').value||'').toLowerCase();
+    const list=$('#promptList'); list.innerHTML='';
+    prompts.filter(p=>(role==='all'||p.role===role)&&(cat==='osszes'||p.cat===cat)&&(!s||p.text.toLowerCase().includes(s)))
+      .forEach(p=>{
+        const el=document.createElement('div'); el.className='card';
+        el.innerHTML=`<div class="small muted">Szerepkör: ${p.role} • Kategória: ${p.cat}</div>
+        <pre><code>${p.text}</code></pre>
+        <button class="btn copy">Másolás</button>`;
+        const btn=el.querySelector('button'); btn.addEventListener('click',()=>{navigator.clipboard.writeText(p.text).then(()=>toast('🧷 Másolva')).catch(()=>alert('Hiba'));});
+        list.appendChild(el);
+      });
+  }
+  ['pf','pc','ps'].forEach(id=>$( '#'+id).addEventListener('input',renderPrompts));
+  renderPrompts();
+})();
+</script>
+</body>
+</html>
+``
